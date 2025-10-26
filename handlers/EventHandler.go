@@ -13,17 +13,13 @@ type EventHandler struct {
 	service *services.EventService
 }
 
-func NewEventHandler(service *services.EventService) *EventHandler {
-	return &EventHandler{service: service}
-}
-
-type ErrorResponse struct {
-	Error string `json:"error"`
-}
-
 type SuccessResponse struct {
 	Status  string `json:"status"`
 	Message string `json:"message"`
+}
+
+func NewEventHandler(service *services.EventService) *EventHandler {
+	return &EventHandler{service: service}
 }
 
 func (h *EventHandler) RegisterMessageEventHandler(w http.ResponseWriter, r *http.Request) {
@@ -37,7 +33,7 @@ func (h *EventHandler) RegisterMessageEventHandler(w http.ResponseWriter, r *htt
 		http.Error(w, `{"error": "Invalid JSON"}`, http.StatusBadRequest)
 		return
 	}
-	if err := h.service.SaveToDb(req); err != nil {
+	if err := h.service.SaveToInboxDb(req); err != nil {
 		http.Error(w, `{"error": "BD operation failed"}`, http.StatusBadRequest)
 		return
 	}

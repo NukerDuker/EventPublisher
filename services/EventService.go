@@ -7,6 +7,6 @@ type EventService struct{}
 func NewEventService() *EventService {
 	return &EventService{}
 }
-func (s *EventService) SaveToDb(message models.EventMessageRequest) error {
+func (s *EventService) SaveToInboxDb(message models.EventMessageRequest) error {
 	return nil
 }
