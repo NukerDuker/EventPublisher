@@ -9,8 +9,12 @@ import (
 	"petproject.ru/actionPublisher/services"
 )
 
+type Handler interface {
+	Handle(w http.ResponseWriter, r *http.Request)
+}
+
 type EventHandler struct {
-	service *services.EventService
+	service services.EventService // было *services.EventService
 }
 
 type SuccessResponse struct {
@@ -18,12 +22,12 @@ type SuccessResponse struct {
 	Message string `json:"message"`
 }
 
-func NewEventHandler(service *services.EventService) *EventHandler {
+func NewEventHandler(service services.EventService) *EventHandler { // было *services.EventService
 	return &EventHandler{service: service}
 }
 
-func (h *EventHandler) RegisterMessageEventHandler(w http.ResponseWriter, r *http.Request) {
-	log.Printf("RegisterMessageEventHandler triggered")
+func (h *EventHandler) Handle(w http.ResponseWriter, r *http.Request) {
+	log.Printf("Handle triggered")
 	if r.Method != http.MethodPost {
 		http.Error(w, `{"error": "Only POST method allowed"}`, http.StatusMethodNotAllowed)
 		return
